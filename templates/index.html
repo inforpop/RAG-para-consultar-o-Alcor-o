@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAG do Alcorão — Clássico × Quântico | Inforpop</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topo">
+  <div class="topo-texto">
+    <h1>📖 RAG para consultar o Alcorão</h1>
+    <p class="sub">Livro Sagrado do Islã · Retrieval-Augmented Generation em Python/Flask · Computação Clássica × Quântica</p>
+    <div class="contatos">
+      <strong>📞 Meus Contatos:</strong> <a href="https://www.inforpop.com" target="_blank">www.inforpop.com</a><br>
+      📱 WhatsApp: <a href="https://wa.me/5521999618643" target="_blank">55 21 99961-8643</a><br>
+      ✉️ Email: <a href="mailto:inforpop@hotmail.com">inforpop@hotmail.com</a><br>
+      🔗 LinkedIn: <a href="https://www.linkedin.com/in/pedro-paulo-ribeiro-pcd-1451498/" target="_blank">Pedro Paulo Ribeiro</a>
+      (<a href="https://www.linkedin.com/in/pedro-paulo-ribeiro-pcd-1451498/" target="_blank">https://www.linkedin.com/in/pedro-paulo-ribeiro-pcd-1451498/</a>)
+    </div>
+  </div>
+  <img class="banner" src="{{ url_for('static', filename='img/diploma.png') }}"
+       alt="Qualidade, Agilidade, Simplicidade e Diploma de Graduação em Ciência de Dados — Pedro Paulo Ribeiro">
+</header>
+
+<section class="status" id="status">Carregando corpus…</section>
+
+<form class="busca" id="form">
+  <input id="pergunta" type="text" placeholder="Pergunte algo (ex.: O que o Alcorão ensina sobre os pais?)" required>
+  <select id="k" title="Passagens recuperadas">
+    <option value="3">Top 3</option><option value="5" selected>Top 5</option><option value="8">Top 8</option>
+  </select>
+  <button type="submit">Consultar</button>
+</form>
+<div class="exemplos">
+  Exemplos:
+  <button data-q="O que diz sobre o jejum no Ramadã?">Jejum</button>
+  <button data-q="Como tratar os pais na velhice?">Pais</button>
+  <button data-q="O que fala sobre Maria, mãe de Jesus?">Maria</button>
+  <button data-q="Existe imposição na religião?">Liberdade religiosa</button>
+  <button data-q="Paciência e verdade">Paciência</button>
+  <button data-q="Ajudar o órfão e o pobre">Caridade</button>
+</div>
+
+<nav class="abas">
+  <button class="aba ativa" data-aba="classico">🖥️ Computação Clássica</button>
+  <button class="aba" data-aba="quantico">⚛️ Computação Quântica</button>
+</nav>
+
+<main>
+  <section class="painel ativo" id="classico">
+    <div class="explica">
+      <b>Como funciona:</b> a pergunta e cada versículo viram vetores <b>TF-IDF</b> (unigramas e bigramas);
+      a <b>similaridade do cosseno</b> escolhe as passagens mais próximas, que formam o contexto da resposta
+      (gerada por LLM quando a chave <code>ANTHROPIC_API_KEY</code> estiver configurada, ou de forma extrativa).
+    </div>
+    <div class="resultado" id="res-classico"><p class="vazio">Faça uma pergunta para ver o resultado.</p></div>
+  </section>
+
+  <section class="painel" id="quantico">
+    <div class="explica">
+      <b>Como funciona:</b> os vetores TF-IDF são comprimidos por <b>SVD</b> para 2<sup>n</sup> dimensões e
+      <b>codificados nas amplitudes</b> de n qubits. O circuito <b>Swap Test</b> estima a fidelidade
+      |⟨q|d⟩|² a partir de medições (shots). Depois, o <b>algoritmo de Grover</b> amplifica a probabilidade
+      de medir a passagem mais relevante. Simulação em NumPy (vetor de estado).
+    </div>
+    <div class="resultado" id="res-quantico"><p class="vazio">Faça uma pergunta para ver o resultado.</p></div>
+  </section>
+</main>
+
+<footer>
+  © Pedro Paulo Ribeiro · <a href="https://www.inforpop.com" target="_blank">www.inforpop.com</a> ·
+  Projeto educacional de Ciência de Dados — consulta respeitosa ao texto sagrado; para estudo religioso, consulte também estudiosos e traduções reconhecidas.
+</footer>
+
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
